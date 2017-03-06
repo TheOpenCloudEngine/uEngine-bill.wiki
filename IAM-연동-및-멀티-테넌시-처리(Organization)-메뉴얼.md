@@ -1,3 +1,11 @@
+1. IAM 에 uEngineSubscriptions/subscriptionsapi 스코프를 생성하고, trust 클라이언트를 생성한다.
+
+2. 생성된 클라이언트에 uEngineSubscriptions/subscriptionsapi 스코프를 배정한다.
+
+3. sppark / gosu23546 으로 IAM 에 유저를 생성한다.
+
+4. 유엔진 빌링에서 아이디, 패스워드로 로그인하여 토큰을 받아온다.
+
 # Auth
 ## POST /rest/v1/access_token
 
@@ -20,7 +28,8 @@ curl -X POST -H "Content-Type: application/x-www-form-urlencoded" -H "Cache-Cont
 }
 ```
 
-
+5. 발급받은 토큰의 정보가 잘 나오는지 테스트해본다.
+ 
 ## GET	/rest/v1/token_info	
 
 토큰 정보를 알아낸다
@@ -47,6 +56,8 @@ curl -X GET -H "Content-Type: application/json" -H "Cache-Control: no-cache" -H 
   "updDate": 1482839403504
 }
 ```
+
+6. test2 이름의 빌링 서비스 조직을 생성한다.
 
 # organization	
 
@@ -83,6 +94,8 @@ curl -X POST -H "Authorization: eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE0ODgyMTc3NjgsImN
 ```
 201 Created
 ```
+
+7. 테넌트가 생성되었는지 확인하기 위해 사용자의 테넌트 리스트를 불러온다. 사용자의 정보는 토큰에 포함되어있다.
 
 ## GET	/rest/v1/organization	
 
@@ -231,6 +244,8 @@ curl -X GET -H "Authorization: eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE0ODgyMTc3NjgsImNv
 ]
 ```
 
+8. 조직 한건의 정보를 가져오도록 한다.
+
 ## GET	/rest/v1/organization{id}	
 
 조직 한건의 정보를 가져온다
@@ -271,6 +286,8 @@ curl -X GET -H "Authorization: eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE0ODgyMTc5OTMsImNv
   "reg_dt": "2017-02-13"
 }
 ```
+
+9. 조직 한건의 정보를 수정해본다. test124 이름으로 변경하도록 해본다.
 
 ## PUT	/rest/v1/organization{id}	
 
@@ -316,6 +333,8 @@ curl -X PUT -H "Authorization: eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE0ODgyMTc5OTMsImNv
 }
 ```
 
+10. 조직을 삭제해보도록 한다.
+
 ## DELETE  /rest/v1/organization{id}	
 
 조직을 삭제한다.
@@ -331,6 +350,8 @@ curl -X DELETE -H "Authorization: eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE0ODUxMDMyODYsI
 ```
 204 No Content
 ```
+
+11. 조직의 이메일 리스트를 추가하도록 한다. 조직의 이메일 리스트는 결제 관련 Notification 에 CC 로 발송되는 목적이다.
 
 # organizationEmail
 
@@ -350,6 +371,8 @@ curl -X POST -H "Authorization: eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE0ODUxMDMyODYsImN
 ```
 201 Created
 ```
+
+12. 조직 이메일 리스트를 불러와 잘 생성되었는지 확인해본다.
 
 ## GET	/rest/v1/organizationEmail	
 
@@ -375,6 +398,8 @@ curl -X GET -H "Authorization: eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE0ODgyMTc5OTMsImNv
   }
 ]
 ```
+
+13. 조직 이메일을 삭제하도록 한다.
 
 ##  DELETE	/rest/v1/organizationEmail{id}	
 
