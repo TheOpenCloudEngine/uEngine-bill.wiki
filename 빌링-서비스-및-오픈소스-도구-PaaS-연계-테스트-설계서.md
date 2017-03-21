@@ -1,4 +1,4 @@
-# 빌링 시스템 Pass 배포 시스템 설계
+# 빌링 시스템 PaaS 배포 시스템 설계
 
 ![](https://github.com/SeungpilPark/uEngine-bill/blob/master/document/images/wiki/billing-pass.png)
 
