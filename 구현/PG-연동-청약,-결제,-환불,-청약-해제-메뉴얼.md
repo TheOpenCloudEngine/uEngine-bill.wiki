@@ -51,9 +51,7 @@ curl -v \
 
 8) 5) 의 과정에서 입력한 return_url 로 리다이렉트될 때, 함께 넘어오는 token 파라메터를 사용하여 빌링 서비스에 다음의 api 를 호출한다.
 
-### POST /1.0/kb/accounts/{accountId}/paymentMethods	
-
-사용자의 결제수단을 추가한다.
+ - POST /1.0/kb/accounts/{accountId}/paymentMethods  사용자의 결제수단을 추가한다.
 
 ```
 "post": {
@@ -142,11 +140,7 @@ curl -v \
 
 9) 정상적으로 결제 수단이 생성되었는지 확인한다.
 
-## paymentMethod	
-
-### GET	/1.0/kb/accounts/{accountId}/paymentMethods	
-
-사용자의 결제수단을 조회한다.
+ - GET	/1.0/kb/accounts/{accountId}/paymentMethods 사용자의 결제수단을 조회한다.
 
 ```
 "get": {
@@ -214,9 +208,7 @@ curl -v \
 
 10) 사용자 결제 수단 리프레쉬 테스트를 한다.
 
-### POST /1.0/kb/accounts/{accountId}/paymentMethods/refresh	
-
-사용자의 결제수단을 리프레쉬한다.
+ - POST /1.0/kb/accounts/{accountId}/paymentMethods/refresh 사용자의 결제수단을 리프레쉬한다.
 
 ```
 "post": {
@@ -283,11 +275,9 @@ curl -v \
       }
 ```
 
-11) 생성한 사용자의 결제 수단을 기본 결제수단으로 지정한다. 구독 결제가 일어날 경우 기본 결제수단으로 결제가 진행된다.
+11) 생성한 사용자의 결제 수단을 기본 결제수단으로 지정해본다. 구독 결제가 일어날 경우 기본 결제수단으로 결제가 진행되어야 한다.
 
-### PUT	/1.0/kb/accounts/{accountId}/paymentMethods/{paymentMethodId}/setDefault	
-
-주어진 결제수단을 사용자의 기본 결제수단으로 지정한다.
+ - PUT	/1.0/kb/accounts/{accountId}/paymentMethods/{paymentMethodId}/setDefault 주어진 결제수단을 사용자의 기본 결제수단으로 지정한다.
 
 ```
 "put": {
@@ -367,12 +357,7 @@ curl -v \
 
 12) 사용자의 결제 수단이 만들어졌으므로, 실제 결제를 진행하여 본다. 결제는 chargeback, purchase, refund 를 테스트해본다.
 
-## payment	
-
-
-### POST /1.0/kb/accounts/{accountId}/payments	
-
-사용자의 결제수단으로 결제를 진행한다.
+ - POST /1.0/kb/accounts/{accountId}/payments 사용자의 결제수단으로 결제를 진행한다.
 
 ```
 "post": {
@@ -480,9 +465,7 @@ curl -v \
 
 13) 결제 내역을 조회해보도록 한다.
 
-### GET	/1.0/kb/accounts/{accountId}/payments	
-
-사용자의 결제내역을 가져온다.
+ - GET	/1.0/kb/accounts/{accountId}/payments 사용자의 결제내역을 가져온다.
 
 ```
 "get": {
@@ -550,260 +533,4 @@ curl -v \
           }
         }
       },
-```
-
-# Swagger Spec Test - Response Definition
-
-## PaymentMethodJson
-
-```
-[
-  {
-    "paymentMethodId": "ba894c1f-634b-4664-81e5-db0699e1adfe",
-    "externalKey": "ba894c1f-634b-4664-81e5-db0699e1adfe",
-    "accountId": "94d360e1-985c-48b1-b784-9a4fe8fadcd4",
-    "isDefault": true,
-    "pluginName": "__EXTERNAL_PAYMENT__",
-    "pluginInfo": {
-      "externalPaymentMethodId": "unknown",
-      "isDefaultPaymentMethod": false,
-      "properties": []
-    },
-    "auditLogs": [
-      {
-        "changeType": "INSERT",
-        "changeDate": "2017-02-25T13:38:12.000Z",
-        "changedBy": "admin",
-        "reasonCode": null,
-        "comments": null,
-        "userToken": "859f429b-1f3c-4e1a-8cb0-839e6c97afbe"
-      }
-    ]
-  }
-]
-```
-
-## PaymentJson
-
-```
-[
-  {
-    "accountId": "94d360e1-985c-48b1-b784-9a4fe8fadcd4",
-    "paymentId": "b35b9c2e-0206-423f-ba31-ebdc8db015a4",
-    "paymentNumber": "230",
-    "paymentExternalKey": "628c2d20-feb1-4bd0-ae43-6b5fc96526f1",
-    "authAmount": 0,
-    "capturedAmount": 0,
-    "purchasedAmount": 0.19,
-    "refundedAmount": 0,
-    "creditedAmount": 0,
-    "currency": "USD",
-    "paymentMethodId": "ba894c1f-634b-4664-81e5-db0699e1adfe",
-    "transactions": [
-      {
-        "transactionId": "51a31dc3-c60f-4c84-b610-089b1a81863d",
-        "transactionExternalKey": "db7b0f5d-f403-4d39-88ff-d924b7184dc1",
-        "paymentId": "b35b9c2e-0206-423f-ba31-ebdc8db015a4",
-        "paymentExternalKey": "628c2d20-feb1-4bd0-ae43-6b5fc96526f1",
-        "transactionType": "PURCHASE",
-        "amount": 0.19,
-        "currency": "USD",
-        "effectiveDate": "2017-02-25T13:39:56.000Z",
-        "processedAmount": 0.19,
-        "processedCurrency": "USD",
-        "status": "SUCCESS",
-        "gatewayErrorCode": null,
-        "gatewayErrorMsg": null,
-        "firstPaymentReferenceId": null,
-        "secondPaymentReferenceId": null,
-        "properties": null,
-        "auditLogs": [
-          {
-            "changeType": "INSERT",
-            "changeDate": "2017-02-25T13:39:56.000Z",
-            "changedBy": "admin",
-            "reasonCode": null,
-            "comments": null,
-            "userToken": "c3fb5084-1457-4e82-a2db-190dcb631b88"
-          },
-          {
-            "changeType": "UPDATE",
-            "changeDate": "2017-02-25T13:39:56.000Z",
-            "changedBy": "admin",
-            "reasonCode": null,
-            "comments": null,
-            "userToken": "c3fb5084-1457-4e82-a2db-190dcb631b88"
-          }
-        ]
-      }
-    ],
-    "paymentAttempts": [
-      {
-        "accountId": "94d360e1-985c-48b1-b784-9a4fe8fadcd4",
-        "paymentMethodId": "ba894c1f-634b-4664-81e5-db0699e1adfe",
-        "paymentExternalKey": "628c2d20-feb1-4bd0-ae43-6b5fc96526f1",
-        "transactionId": "51a31dc3-c60f-4c84-b610-089b1a81863d",
-        "transactionExternalKey": "db7b0f5d-f403-4d39-88ff-d924b7184dc1",
-        "transactionType": "PURCHASE",
-        "effectiveDate": "2017-02-25T13:39:56.000Z",
-        "stateName": "SUCCESS",
-        "amount": 0.19,
-        "currency": "USD",
-        "pluginName": "__INVOICE_PAYMENT_CONTROL_PLUGIN__",
-        "pluginProperties": [
-          {
-            "key": "IPCD_INVOICE_ID",
-            "value": "076bc7f4-559e-41a7-b549-e4cd1eb29549",
-            "isUpdatable": false
-          }
-        ],
-        "auditLogs": [
-          {
-            "changeType": "INSERT",
-            "changeDate": "2017-02-25T13:39:56.000Z",
-            "changedBy": "admin",
-            "reasonCode": null,
-            "comments": null,
-            "userToken": "c3fb5084-1457-4e82-a2db-190dcb631b88"
-          },
-          {
-            "changeType": "UPDATE",
-            "changeDate": "2017-02-25T13:39:56.000Z",
-            "changedBy": "admin",
-            "reasonCode": null,
-            "comments": null,
-            "userToken": "c3fb5084-1457-4e82-a2db-190dcb631b88"
-          }
-        ]
-      }
-    ],
-    "auditLogs": [
-      {
-        "changeType": "INSERT",
-        "changeDate": "2017-02-25T13:39:56.000Z",
-        "changedBy": "admin",
-        "reasonCode": null,
-        "comments": null,
-        "userToken": "c3fb5084-1457-4e82-a2db-190dcb631b88"
-      },
-      {
-        "changeType": "UPDATE",
-        "changeDate": "2017-02-25T13:39:56.000Z",
-        "changedBy": "admin",
-        "reasonCode": null,
-        "comments": null,
-        "userToken": "c3fb5084-1457-4e82-a2db-190dcb631b88"
-      }
-    ]
-  },
-  {
-    "accountId": "94d360e1-985c-48b1-b784-9a4fe8fadcd4",
-    "paymentId": "c2afeaf8-b1b0-4908-995c-6d4e5911af15",
-    "paymentNumber": "231",
-    "paymentExternalKey": "932c32e1-ccfd-4246-9e38-aba5f67d0588",
-    "authAmount": 0,
-    "capturedAmount": 0,
-    "purchasedAmount": 2.95,
-    "refundedAmount": 0,
-    "creditedAmount": 0,
-    "currency": "USD",
-    "paymentMethodId": "ba894c1f-634b-4664-81e5-db0699e1adfe",
-    "transactions": [
-      {
-        "transactionId": "b30579fd-285c-48ab-b6e5-6d467eb93127",
-        "transactionExternalKey": "256943b7-4562-4c2c-9f2a-e8dc2f150043",
-        "paymentId": "c2afeaf8-b1b0-4908-995c-6d4e5911af15",
-        "paymentExternalKey": "932c32e1-ccfd-4246-9e38-aba5f67d0588",
-        "transactionType": "PURCHASE",
-        "amount": 2.95,
-        "currency": "USD",
-        "effectiveDate": "2017-02-25T13:39:56.000Z",
-        "processedAmount": 2.95,
-        "processedCurrency": "USD",
-        "status": "SUCCESS",
-        "gatewayErrorCode": null,
-        "gatewayErrorMsg": null,
-        "firstPaymentReferenceId": null,
-        "secondPaymentReferenceId": null,
-        "properties": null,
-        "auditLogs": [
-          {
-            "changeType": "INSERT",
-            "changeDate": "2017-02-25T13:39:56.000Z",
-            "changedBy": "admin",
-            "reasonCode": null,
-            "comments": null,
-            "userToken": "c3fb5084-1457-4e82-a2db-190dcb631b88"
-          },
-          {
-            "changeType": "UPDATE",
-            "changeDate": "2017-02-25T13:39:56.000Z",
-            "changedBy": "admin",
-            "reasonCode": null,
-            "comments": null,
-            "userToken": "c3fb5084-1457-4e82-a2db-190dcb631b88"
-          }
-        ]
-      }
-    ],
-    "paymentAttempts": [
-      {
-        "accountId": "94d360e1-985c-48b1-b784-9a4fe8fadcd4",
-        "paymentMethodId": "ba894c1f-634b-4664-81e5-db0699e1adfe",
-        "paymentExternalKey": "932c32e1-ccfd-4246-9e38-aba5f67d0588",
-        "transactionId": "b30579fd-285c-48ab-b6e5-6d467eb93127",
-        "transactionExternalKey": "256943b7-4562-4c2c-9f2a-e8dc2f150043",
-        "transactionType": "PURCHASE",
-        "effectiveDate": "2017-02-25T13:39:56.000Z",
-        "stateName": "SUCCESS",
-        "amount": 2.95,
-        "currency": "USD",
-        "pluginName": "__INVOICE_PAYMENT_CONTROL_PLUGIN__",
-        "pluginProperties": [
-          {
-            "key": "IPCD_INVOICE_ID",
-            "value": "c009b669-359a-479c-b4ad-895a69634637",
-            "isUpdatable": false
-          }
-        ],
-        "auditLogs": [
-          {
-            "changeType": "INSERT",
-            "changeDate": "2017-02-25T13:39:56.000Z",
-            "changedBy": "admin",
-            "reasonCode": null,
-            "comments": null,
-            "userToken": "c3fb5084-1457-4e82-a2db-190dcb631b88"
-          },
-          {
-            "changeType": "UPDATE",
-            "changeDate": "2017-02-25T13:39:56.000Z",
-            "changedBy": "admin",
-            "reasonCode": null,
-            "comments": null,
-            "userToken": "c3fb5084-1457-4e82-a2db-190dcb631b88"
-          }
-        ]
-      }
-    ],
-    "auditLogs": [
-      {
-        "changeType": "INSERT",
-        "changeDate": "2017-02-25T13:39:56.000Z",
-        "changedBy": "admin",
-        "reasonCode": null,
-        "comments": null,
-        "userToken": "c3fb5084-1457-4e82-a2db-190dcb631b88"
-      },
-      {
-        "changeType": "UPDATE",
-        "changeDate": "2017-02-25T13:39:56.000Z",
-        "changedBy": "admin",
-        "reasonCode": null,
-        "comments": null,
-        "userToken": "c3fb5084-1457-4e82-a2db-190dcb631b88"
-      }
-    ]
-  }
-]
 ```
